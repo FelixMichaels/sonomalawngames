@@ -2,6 +2,8 @@
 
 Weekend rentals of handcrafted wooden lawn games based in Santa Rosa, serving Sonoma County.
 
+**Building or updating the site?** Start with [DESIGN.md](DESIGN.md) for the visual system, screenshots, booking flow, pricing rules, printed QR destinations and release checks.
+
 ## QR signs and neighborhood post
 
 [Download the offline preview](https://github.com/FelixMichaels/sonomalawngames/raw/refs/heads/main/output/Sonoma-Lawn-Games-preview.zip), unzip it and open `index.html` to compare sign sizes and review the neighborhood post.
@@ -11,11 +13,11 @@ Weekend rentals of handcrafted wooden lawn games based in Santa Rosa, serving So
 
 ## Edit prices
 
-All weekend rates, the damage deposit, and the delivery radius live in `src/config/pricing.ts`. Change the numbers there; pages, the estimator, the quote form, and schema read from that file.
+Weekend rates, the deposit and the delivery radius live in [pricing.ts](src/config/pricing.ts). For an approved change, update the configuration and check the [rental and hold amounts](DESIGN.md#rental-prices-and-card-holds) across the site, email and structured data.
 
 ## Quote requests
 
-`POST /api/inquiry` validates the form and returns a confirmation summary. It works without secrets in local development. In production, set Gmail SMTP (`SMTP_USER` and `SMTP_PASS`) or `RESEND_API_KEY` so every quote inquiry emails `INQUIRY_TO_EMAIL` (default `sonomalawngames@gmail.com`) with `replyTo` set to the customer. Copy `.env.example` for the full list. `INQUIRY_WEBHOOK_URL` remains an optional extra forwarder.
+`POST /api/inquiry` validates the form and returns a confirmation summary. It works without secrets in local development. Vercel uses Gmail SMTP (`SMTP_USER` and `SMTP_PASS`) for inquiry alerts, with the customer as the reply-to contact. Keep the recipient (`INQUIRY_TO_EMAIL`) server-side. The optional Resend and webhook settings are in `.env.example`.
 
 Set `NEXT_PUBLIC_SITE_URL` to the production origin when it differs from `https://sonomalawngames.com`.
 

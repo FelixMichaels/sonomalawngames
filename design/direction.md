@@ -1,5 +1,7 @@
 # Sonoma Lawn Games
 
+This is the original design brief. Use [DESIGN.md](../DESIGN.md) for current decisions, screenshots and implementation checks.
+
 ## Brief
 
 The first visitor is a Sonoma County host planning a wedding, winery gathering or backyard party. Give them enough information to ask about a date with confidence. Guests arriving from a plaque have a different job. They need the rules and a scorekeeper on one phone.
@@ -26,7 +28,7 @@ Use **A weekend in the vines**. An event host can picture guests standing around
 2. **Meet the games**\
    Wooden Cornhole, Giant Jenga and Giant Connect Four. Open a game for space, pieces and rules.
 3. **Weekend rentals**\
-   Pick up in Santa Rosa on Friday and return on Sunday. We confirm times when you book. Compare pickup and delivery. The 3-Game Bundle includes one of each game. The Full 6-Game Pack includes two of each. Show the full card hold at booking and itemize the weekend rental and refundable damage deposit.
+   Pick up in Santa Rosa on Friday and return on Sunday. We confirm times when you book. Compare pickup and delivery. The 3-Game Bundle includes one of each game. The Full 6-Game Pack includes two of each. Show the weekend rental and refundable damage deposit first, followed by the full card hold at booking.
 4. **Based in Santa Rosa**\
    We deliver and collect bundles within 20 miles of Downtown Santa Rosa. Send your venue or ZIP and we'll check the distance. Link directly to each town.
 5. **Have a weekend in mind?**\

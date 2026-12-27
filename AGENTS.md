@@ -1,3 +1,7 @@
+# Sonoma Lawn Games
+
+Read [DESIGN.md](DESIGN.md) before changing the site, inquiry flow, game guides or printed materials. It links the current screens to their components, lists the protected URLs and form fields, and includes checks for each flow. Preserve the rental terms and privacy rules unless the owner explicitly changes them.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

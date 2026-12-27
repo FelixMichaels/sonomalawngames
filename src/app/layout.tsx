@@ -1,20 +1,22 @@
 import type { Metadata } from "next";
-import { Fraunces, Source_Sans_3 } from "next/font/google";
+import localFont from "next/font/local";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { QuoteProvider } from "@/components/QuoteProvider";
 import { site } from "@/config/site";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
+import "./rentals.css";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
+const display = localFont({
+  src: "./fonts/young-serif.woff2",
+  variable: "--font-young",
+  adjustFontFallback: "Times New Roman",
 });
 
-const sourceSans = Source_Sans_3({
-  variable: "--font-source-sans",
-  subsets: ["latin"],
+const body = localFont({
+  src: "./fonts/hanken-grotesk.woff2",
+  weight: "100 900",
+  variable: "--font-hanken",
 });
 
 const siteUrl = getSiteUrl();
@@ -40,19 +42,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${sourceSans.variable} h-full antialiased`}
+      data-scroll-behavior="smooth"
+      className={`${display.variable} ${body.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-linen text-ink">
         <a className="skip-link" href="#content">
           Skip to content
         </a>
-        <QuoteProvider>
-          <Header />
-          <div id="content" className="flex-1 scroll-mt-24">
-            {children}
-          </div>
-          <Footer />
-        </QuoteProvider>
+        <Header />
+        <div id="content" className="flex-1">
+          {children}
+        </div>
+        <Footer />
       </body>
     </html>
   );

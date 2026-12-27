@@ -1,0 +1,78 @@
+.guide {
+  padding-block: clamp(32px, 5vw, 84px) var(--section-pad);
+  align-items: start;
+}
+.instructions { grid-column: span 5; }
+.instructions nav {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.guide a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 650;
+}
+.guide a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.instructions nav a[href="#score"], .score > a { display: none; }
+.instructions h1 { font-size: clamp(2.25rem, 4.25vw, 4.25rem); }
+.instructions ol { counter-reset: rule; margin: 28px 0 0; }
+.instructions li {
+  counter-increment: rule;
+  padding: 20px 0 20px 48px;
+  border-top: 1px solid var(--line);
+  position: relative;
+}
+.instructions li:before {
+  content: counter(rule);
+  position: absolute;
+  top: 20px;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-weight: 700;
+  background: var(--sun);
+}
+.instructions h2, .instructions summary { font-size: 1.25rem; font-weight: 700; font-family: inherit; letter-spacing: -.01em; }
+.instructions p {
+  margin-top: 6px;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.instructions aside {
+  padding: 20px 24px;
+  background: var(--linen-deep);
+  border-radius: 12px;
+}
+.instructions details { margin-top: 16px; }
+.instructions summary { padding-block: 8px; font-size: 1.0625rem; }
+.score { grid-column: 7 / -1; scroll-margin-top: 16px; }
+.score > section { border-radius: var(--radius); }
+.score :is(input,button) { min-height: 44px; font-size: 1rem; }
+.score :is(label,[role=status]) { overflow-wrap: anywhere; min-width: 0; }
+.score input { text-transform: none; letter-spacing: 0; }
+.score button:enabled { transition: filter .2s; touch-action: manipulation; }
+.score button:hover:enabled { filter: brightness(.93); }
+.score button:focus-visible { outline-color: var(--forest); }
+@media (max-width: 1120px) {
+  .instructions { grid-column: span 6; padding-right: 16px; }
+}
+@media (max-width: 900px) {
+  .guide { max-width: 610px; padding-top: 12px; row-gap: 24px; }
+  .instructions, .score { grid-column: 1 / -1; padding: 0; }
+  .instructions nav { margin-bottom: 16px; }
+  .instructions nav a[href="#score"], .score > a { display: inline-flex; }
+  .instructions nav a[href="#score"], .score > a { text-decoration: underline; text-underline-offset: 4px; }
+  .instructions ol { margin-top: 20px; }
+  .instructions li { padding: 16px 0 16px 40px; }
+  .instructions li::before { top: 15px; width: 28px; height: 28px; font-size: .9375rem; }
+  .instructions h2 { font-size: 1.125rem; }
+  .instructions p { font-size: 1rem; }
+  .score > a { margin-top: 12px; }
+}

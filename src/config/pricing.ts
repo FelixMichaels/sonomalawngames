@@ -21,7 +21,7 @@ export const pricing = {
       id: "single",
       name: "Single Game",
       shortName: "Single Game",
-      tagline: "One set for a smaller gathering",
+      tagline: "Any one game",
       description:
         "Choose one Wooden Cornhole, Giant Jenga, or Giant Connect Four set. Santa Rosa curbside pickup only — delivery is not offered on single games.",
       includes: "1 game of your choice, with all pieces",
@@ -33,7 +33,7 @@ export const pricing = {
       id: "bundle",
       name: "3-Game Bundle",
       shortName: "3-Game Bundle",
-      tagline: "The weekend mix most parties book",
+      tagline: "One of each game",
       description:
         "One Wooden Cornhole set, one Giant Jenga set, and one Giant Connect Four set. Pickup in Santa Rosa, or delivered and picked up within 20 miles of Downtown Santa Rosa.",
       includes: "1 Cornhole + 1 Giant Jenga + 1 Giant Connect Four",
@@ -46,11 +46,10 @@ export const pricing = {
       id: "full",
       name: "Full 6-Game Pack",
       shortName: "Full 6-Game Pack",
-      tagline: "Weddings, wineries, and larger guest lists",
+      tagline: "Two of each game",
       description:
-        "All six handcrafted games: 2 Wooden Cornhole sets, 2 Giant Jenga sets, and 2 Giant Connect Four sets. Built for cocktail hour, winery lawns, and full backyard weekends.",
-      includes:
-        "2 Cornhole + 2 Giant Jenga + 2 Giant Connect Four (every game we own)",
+        "The Full 6-Game Pack includes two of each game for the weekend.",
+      includes: "Two each of Wooden Cornhole, Giant Jenga and Giant Connect Four",
       pickup: 250,
       delivery: 325,
       deliveryFee: 75,
@@ -62,8 +61,8 @@ export const pricing = {
       shortName: "Custom",
       tagline: "A mix that is not on the menu",
       description:
-        "Tell us which of the six games you want. We will confirm what is free on your date and send a quote. Delivery is available when the request is a bundle or larger.",
-      includes: "A custom mix of the games we own",
+        "Tell us which games you want. We will confirm what is free on your date and send a quote. Delivery is available when the request is a bundle or larger.",
+      includes: "A custom selection of games",
       pickup: null,
       delivery: null,
       deliveryAvailable: true,
@@ -102,6 +101,10 @@ export function quotePrice(
     return pack.delivery;
   }
   return pack.pickup;
+}
+
+export function cardHold(rental: number, deposit: number = pricing.damageDeposit) {
+  return rental + deposit;
 }
 
 export function listedPackages() {

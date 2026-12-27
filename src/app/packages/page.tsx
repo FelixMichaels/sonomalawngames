@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { GameArt } from "@/components/GameArt";
 import { JsonLd } from "@/components/JsonLd";
 import { PackageEstimator } from "@/components/PackageEstimator";
-import { formatUsd, listedPackages, pricing } from "@/config/pricing";
+import { Questions } from "@/components/Questions";
+import { QuoteLink } from "@/components/QuoteLink";
+import { games } from "@/config/games";
+import { rentalPolicies } from "@/data/faqs";
 import { serviceJsonLd } from "@/lib/schema";
 
 export const metadata: Metadata = {
@@ -12,44 +17,46 @@ export const metadata: Metadata = {
 };
 
 export default function PackagesPage() {
-  const packages = listedPackages();
-
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+    <main>
       <JsonLd data={serviceJsonLd()} />
-      <p className="text-sm uppercase tracking-[0.18em] text-oak">Pricing</p>
-      <h1 className="mt-3 font-serif text-4xl text-forest sm:text-5xl">
-        Packages and pricing
-      </h1>
-      <p className="mt-4 max-w-3xl text-lg leading-8 text-muted">
-        Weekend rentals. Single games are Santa Rosa curbside pickup only.
-        Delivery is offered on the 3-Game Bundle and Full 6-Game Pack within{" "}
-        {pricing.deliveryRadiusMiles} miles of {pricing.deliveryOrigin}, and
-        includes drop-off and pickup. A {formatUsd(pricing.damageDeposit)}{" "}
-        refundable damage deposit applies to every booking.
-      </p>
-
-      <div className="mt-10 grid gap-6 lg:grid-cols-3">
-        {packages.map((pack) => (
-          <article key={pack.id} className="rounded-3xl border border-line bg-cream p-6">
-            <p className="text-sm text-oak">{pack.tagline}</p>
-            <h2 className="mt-2 font-serif text-3xl text-forest">{pack.name}</h2>
-            <p className="mt-3 text-muted">{pack.description}</p>
-            <p className="mt-5 font-serif text-4xl text-forest">
-              {formatUsd(pack.pickup)}
-              <span className="ml-2 text-base font-sans text-muted">pickup</span>
+      <PackageEstimator standalone />
+      <div className="wrap sections">
+        <section className="columns split-section">
+          <div>
+            <h2 className="section-heading">What’s included</h2>
+            <p className="lead">
+              The 3-Game Bundle includes Wooden Cornhole, Giant Jenga and Giant Connect Four.
+              The Full 6-Game Pack includes two of each game, so more guests can play at once.
             </p>
-            <p className="mt-1 text-sm text-muted">
-              {pack.delivery === null
-                ? "Delivery not offered"
-                : `${formatUsd(pack.delivery)} delivered within ${pricing.deliveryRadiusMiles} miles`}
+            <p className="lead">
+              Want a different mix? Tell us which games you’d like in the notes.
             </p>
-          </article>
-        ))}
-      </div>
-
-      <div className="mt-12">
-        <PackageEstimator heading="Build a weekend estimate" />
+            <QuoteLink defaults={{ packageId: "custom" }} className="text-link">
+              Request a custom quote
+            </QuoteLink>
+          </div>
+          <div className="package-games">
+            {games.map((game) => (
+              <Link className="game-link" key={game.id} href={`/games#${game.id}`}>
+                <div className="photo"><GameArt gameId={game.id} sizes="180px" /></div>
+                <div>
+                  <h3>{game.name}</h3>
+                  <p>{game.specs.find((spec) => spec.label === "Included" || spec.label === "Build")?.value}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+        <section className="columns split-section">
+          <div>
+            <h2 className="section-heading">Before you book</h2>
+            <Link className="text-link" href="/faq">
+              Full rental policy
+            </Link>
+          </div>
+          <Questions items={rentalPolicies} />
+        </section>
       </div>
     </main>
   );

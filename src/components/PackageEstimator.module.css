@@ -1,0 +1,89 @@
+.rates {
+  color: var(--linen);
+  background-color: var(--forest);
+  padding-block: var(--section-pad);
+}
+.inner { align-items: start; }
+.intro { grid-column: span 5; }
+.intro p {
+  font-size: var(--type-lead);
+  line-height: 1.5;
+  color: #ecf0e2;
+  margin-top: 20px;
+  max-width: 35ch;
+}
+.intro a { margin-top: 24px; color: var(--sun); }
+.intro a:hover { color: var(--cream); }
+.picker { grid-column: 7 / -1; }
+.picker table { width: 100%; }
+.picker th { font-weight: 500; text-align: left; }
+.picker thead th { font-size: var(--type-base); padding: 0 0 16px; }
+.picker tr { border-bottom: 1px solid #fff4; }
+.picker tbody th {
+  font-size: clamp(1.25rem, 1.75vw, 1.6rem);
+  font-family: var(--font-young), Georgia, serif;
+  line-height: 1.22;
+  letter-spacing: -.015em;
+  padding: 20px 8px 20px 0;
+}
+.picker tbody th span {
+  display: block;
+  font: 400 1rem/1.35 var(--font-hanken), sans-serif;
+  color: #d2dfcb;
+  letter-spacing: 0;
+  margin-top: 4px;
+}
+.picker td, .picker thead th:not(:first-child) {
+  width: 22%;
+  text-align: center;
+  padding-left: 12px;
+}
+.picker td button {
+  border-radius: 12px;
+  border: 1px solid #fff6;
+  width: 100%;
+  min-height: 48px;
+  font-size: 1.25rem;
+  font-weight: 650;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.picker td button:hover { border-color: var(--sun); color: var(--sun); }
+.picker td button[aria-pressed=true] {
+  background-color: var(--linen);
+  color: var(--forest);
+  border-color: var(--linen);
+}
+.picker td button:focus-visible { outline-color: var(--sun); }
+.unavailable { color: #d2dfcb; font-size: var(--type-small); }
+.estimate {
+  --cost-detail: #dfebdc;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 32px;
+}
+.estimate a { flex: none; }
+
+@media (min-width: 901px) and (max-width: 1120px), (min-width: 561px) and (max-width: 620px) {
+  .estimate { display: grid; gap: 20px; }
+}
+@media (max-width: 1160px) {
+  .picker { grid-column: 6 / -1; }
+  .intro { padding-right: 16px; }
+}
+@media (max-width: 900px) {
+  .inner { row-gap: 36px; }
+  .intro, .picker { grid-column: 1 / -1; padding-right: 0; }
+  .intro p { max-width: 55ch; margin-top: 12px; }
+  .intro a { margin-top: 12px; }
+}
+@media (max-width: 560px) {
+  .picker thead th { font-size: .875rem; }
+  .picker td, .picker thead th:not(:first-child) { width: 24%; padding-left: 6px; }
+  .picker tbody th { font-size: clamp(1rem,4.5vw,1.25rem); padding-right: 0; }
+  .picker tbody th span { font-size: .875rem; }
+  .picker td button { font-size: 1.0625rem; min-height: 44px; }
+  .estimate { display: grid; gap: 20px; margin-top: 24px; grid-template-columns: 1fr; }
+  .unavailable { font-size: .82rem; display: block; }
+}

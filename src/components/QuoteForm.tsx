@@ -1,9 +1,17 @@
 "use client";
 
-import { FormEvent, useMemo, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
+import styles from "./Quote.module.css";
+import { useSearchParams } from "next/navigation";
+import { RentalCost } from "./RentalCost";
+import { EventCalendar } from "./EventCalendar";
+import { ChoiceField } from "./ChoiceField";
+import { towns } from "@/config/towns";
 import {
+  cardHold,
   deliveryAllowed,
   formatUsd,
+  packageIds,
   pricing,
   quotePrice,
   type FulfillmentId,
@@ -11,12 +19,11 @@ import {
 } from "@/config/pricing";
 import { eventTypes } from "@/lib/inquiry";
 
-export type QuoteDefaults = {
-  packageId?: PackageId;
-  fulfillment?: FulfillmentId;
-  eventTown?: string;
-  eventType?: (typeof eventTypes)[number];
-};
+const packages = packageIds.map((id) => ({ value: id, label: pricing.packages[id].name }));
+const events = eventTypes.map((value) => ({
+  value,
+  label: value === "Birthday/Backyard" ? "Birthday" : value,
+}));
 
 type Confirmation = {
   id: string;
@@ -33,23 +40,23 @@ type Confirmation = {
   };
 };
 
-const fieldClass =
-  "mt-1 w-full rounded-xl border border-line bg-cream px-3 py-2.5 text-ink outline-none ring-oak focus:ring-2";
-
-export function QuoteForm({
-  defaults,
-  compact = false,
-}: {
-  defaults?: QuoteDefaults;
-  compact?: boolean;
-}) {
+export function QuoteForm({ games }: { games: { id: string; name: string }[] }) {
+  const gameOptions = [
+    ...games.map((game) => ({ value: game.name, label: game.name })),
+    { value: "", label: "Not sure yet" },
+  ];
+  const params = useSearchParams();
+  const town = towns.find((town) => town.name === params.get("town"));
+  const game = games.find((game) => game.id === params.get("game"));
+  const [gameName, setGameName] = useState<string>(game?.name ?? "");
+  const [eventType, setEventType] = useState<(typeof eventTypes)[number]>(
+    town?.slug.includes("wedding") ? "Wedding" : "Birthday/Backyard",
+  );
   const [packageId, setPackageId] = useState<PackageId>(
-    defaults?.packageId ?? "bundle",
+    packageIds.find((id) => id === params.get("packageId")) ?? "bundle",
   );
   const [fulfillment, setFulfillment] = useState<FulfillmentId>(
-    defaults?.packageId === "single"
-      ? "pickup"
-      : (defaults?.fulfillment ?? "pickup"),
+    deliveryAllowed(packageId) && params.get("fulfillment") === "delivery" ? "delivery" : "pickup",
   );
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">(
     "idle",
@@ -59,10 +66,31 @@ export function QuoteForm({
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
 
   const deliveryEnabled = deliveryAllowed(packageId);
-  const estimate = useMemo(
-    () => quotePrice(packageId, deliveryEnabled ? fulfillment : "pickup"),
-    [packageId, fulfillment, deliveryEnabled],
-  );
+  const estimate = quotePrice(packageId, deliveryEnabled ? fulfillment : "pickup");
+  const formRef = useRef<HTMLFormElement>(null);
+  const receipt = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (status === "error") {
+      formRef.current
+        ?.querySelector<HTMLElement>('[aria-describedby="error-eventDate"],[aria-invalid="true"]')
+        ?.focus();
+    }
+    if (status === "success") {
+      receipt.current?.focus();
+      receipt.current?.scrollIntoView({ block: "start" });
+    }
+  }, [status]);
+
+  function fieldStatus(name: string) {
+    return errors[name]
+      ? { "aria-invalid": true, "aria-describedby": `error-${name}` }
+      : {};
+  }
+
+  function errorFor(name: string) {
+    return errors[name] && <span id={`error-${name}`} className={styles.error}>{errors[name]}</span>;
+  }
 
   function onPackageChange(next: PackageId) {
     setPackageId(next);
@@ -76,6 +104,8 @@ export function QuoteForm({
     setMessage("");
 
     const form = new FormData(event.currentTarget);
+    const notes = String(form.get("notes") ?? "");
+    const preference = packageId === "single" && gameName ? `I’d like to rent ${gameName}.` : "";
     const payload = {
       eventDate: String(form.get("eventDate") ?? ""),
       eventTown: String(form.get("eventTown") ?? ""),
@@ -85,7 +115,7 @@ export function QuoteForm({
       name: String(form.get("name") ?? ""),
       email: String(form.get("email") ?? ""),
       phone: String(form.get("phone") ?? ""),
-      notes: String(form.get("notes") ?? ""),
+      notes: [preference, notes].filter(Boolean).join("\n"),
       company: String(form.get("company") ?? ""),
     };
 
@@ -118,217 +148,163 @@ export function QuoteForm({
   }
 
   if (status === "success" && confirmation) {
+    const { id, summary } = confirmation;
+    const details = [
+      ["Reference", id],
+      ["Date", summary.eventDate],
+      ["Town / ZIP", summary.eventTown],
+      ["Package", summary.packageName],
+      ["Fulfillment", summary.fulfillmentLabel],
+      ["Weekend rental", summary.estimatedPrice === null ? "Custom quote" : formatUsd(summary.estimatedPrice)],
+      ["Damage deposit", `${formatUsd(summary.damageDeposit)} refundable`],
+      ["Card hold at booking", summary.estimatedPrice === null
+        ? "To be confirmed"
+        : formatUsd(cardHold(summary.estimatedPrice, summary.damageDeposit))],
+    ];
     return (
-      <div className="rounded-2xl border border-line bg-cream p-5" aria-live="polite">
-        <p className="text-sm uppercase tracking-[0.18em] text-oak">Request received</p>
-        <h3 className="mt-2 font-serif text-2xl text-forest">
-          We have your date request
-        </h3>
-        <p className="mt-2 text-muted">
-          This is an inquiry, not a confirmed booking. We will reply by email
-          with availability.
-        </p>
-        <dl className="mt-4 grid gap-2 text-sm">
-          <div className="flex justify-between gap-4">
-            <dt className="text-muted">Reference</dt>
-            <dd>{confirmation.id}</dd>
-          </div>
-          <div className="flex justify-between gap-4">
-            <dt className="text-muted">Date</dt>
-            <dd>{confirmation.summary.eventDate}</dd>
-          </div>
-          <div className="flex justify-between gap-4">
-            <dt className="text-muted">Town / ZIP</dt>
-            <dd>{confirmation.summary.eventTown}</dd>
-          </div>
-          <div className="flex justify-between gap-4">
-            <dt className="text-muted">Package</dt>
-            <dd>{confirmation.summary.packageName}</dd>
-          </div>
-          <div className="flex justify-between gap-4">
-            <dt className="text-muted">Fulfillment</dt>
-            <dd>{confirmation.summary.fulfillmentLabel}</dd>
-          </div>
-          <div className="flex justify-between gap-4">
-            <dt className="text-muted">Estimate</dt>
-            <dd>
-              {confirmation.summary.estimatedPrice === null
-                ? "Custom quote"
-                : formatUsd(confirmation.summary.estimatedPrice)}
-            </dd>
-          </div>
-          <div className="flex justify-between gap-4">
-            <dt className="text-muted">Damage deposit</dt>
-            <dd>{formatUsd(confirmation.summary.damageDeposit)} refundable</dd>
-          </div>
+      <div ref={receipt} className={`wrap ${styles.confirmation}`} tabIndex={-1} role="status">
+        <h1 className="section-heading">Request received</h1>
+        <p>We’ll reply by email with availability. No charge or hold has been placed.</p>
+        <dl>
+          {details.map(([label, value]) => (
+            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+          ))}
         </dl>
       </div>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-4" noValidate>
-      <input
-        type="text"
-        name="company"
-        tabIndex={-1}
-        autoComplete="off"
-        className="hidden"
-        aria-hidden="true"
-      />
-      <div className={`grid gap-4 ${compact ? "" : "sm:grid-cols-2"}`}>
-        <label className="block text-sm font-medium text-forest">
-          Event date
-          <input
-            className={fieldClass}
-            type="date"
-            name="eventDate"
-            required
-          />
-          {errors.eventDate ? (
-            <span className="mt-1 block text-sm text-oak-deep">{errors.eventDate}</span>
-          ) : null}
-        </label>
-        <label className="block text-sm font-medium text-forest">
+    <form
+      ref={formRef}
+      onSubmit={onSubmit}
+      onChange={(event) => {
+        const name = event.target.name;
+        if (errors[name]) setErrors({ ...errors, [name]: "" });
+      }}
+      className={`wrap columns ${styles.form}`}
+      noValidate
+    >
+      <div className={styles.dates}>
+        <h1 className="section-heading">Check availability</h1>
+        <p className="lead">Choose your event date. We’ll confirm availability by email.</p>
+        <EventCalendar
+          error={errors.eventDate}
+          price={estimate === null ? "Custom" : `${formatUsd(cardHold(estimate))} hold`}
+          editPackage={() => {
+            const field = formRef.current?.querySelector<HTMLElement>("#packageId");
+            field?.focus({ preventScroll: true });
+            field?.scrollIntoView({ block: "center" });
+          }}
+          onSelect={() => setErrors({ ...errors, eventDate: "" })}
+        />
+      </div>
+      <div className={styles.details}>
+        <input type="text" name="company" tabIndex={-1} autoComplete="off" hidden aria-hidden="true" />
+        <h2>Event details</h2>
+        <label>
           Event town or ZIP
           <input
-            className={fieldClass}
             type="text"
             name="eventTown"
-            defaultValue={defaults?.eventTown ?? ""}
-            placeholder="Santa Rosa or 95404"
+            autoComplete="off"
+            defaultValue={town?.name ?? ""}
+            placeholder="Santa Rosa"
             required
+            {...fieldStatus("eventTown")}
           />
-          {errors.eventTown ? (
-            <span className="mt-1 block text-sm text-oak-deep">{errors.eventTown}</span>
-          ) : null}
+          {errorFor("eventTown")}
         </label>
-      </div>
-
-      <div className={`grid gap-4 ${compact ? "" : "sm:grid-cols-2"}`}>
-        <label className="block text-sm font-medium text-forest">
-          Package
-          <select
-            className={fieldClass}
-            value={packageId}
-            onChange={(event) => onPackageChange(event.target.value as PackageId)}
-          >
-            <option value="single">Single Game</option>
-            <option value="bundle">3-Game Bundle</option>
-            <option value="full">Full 6-Game Pack</option>
-            <option value="custom">Custom</option>
-          </select>
-        </label>
-        <fieldset>
-          <legend className="text-sm font-medium text-forest">Fulfillment</legend>
-          <div className="mt-2 grid gap-2">
-            <label className="flex items-start gap-2 text-sm">
-              <input
-                type="radio"
-                name="fulfillment"
-                checked={fulfillment === "pickup"}
-                onChange={() => setFulfillment("pickup")}
-              />
-              <span>Santa Rosa Curbside Pickup</span>
-            </label>
-            <label
-              className={`flex items-start gap-2 text-sm ${deliveryEnabled ? "" : "opacity-50"}`}
-            >
-              <input
-                type="radio"
-                name="fulfillment"
-                checked={fulfillment === "delivery"}
-                disabled={!deliveryEnabled}
-                onChange={() => setFulfillment("delivery")}
-              />
-              <span>
-                Local Delivery within {pricing.deliveryRadiusMiles} miles
-                {deliveryEnabled
-                  ? ""
-                  : " — not offered on a Single Game"}
-              </span>
-            </label>
-          </div>
-          {errors.fulfillment ? (
-            <span className="mt-1 block text-sm text-oak-deep">{errors.fulfillment}</span>
-          ) : null}
-        </fieldset>
-      </div>
-
-      <label className="block text-sm font-medium text-forest">
-        Event type
-        <select
-          className={fieldClass}
+        <ChoiceField
+          label="Event type"
           name="eventType"
-          defaultValue={defaults?.eventType ?? "Birthday/Backyard"}
-        >
-          {eventTypes.map((type) => (
-            <option key={type} value={type}>
-              {type}
-            </option>
-          ))}
-        </select>
-      </label>
-
-      <div className={`grid gap-4 ${compact ? "" : "sm:grid-cols-2"}`}>
-        <label className="block text-sm font-medium text-forest">
-          Name
-          <input className={fieldClass} type="text" name="name" required />
-          {errors.name ? (
-            <span className="mt-1 block text-sm text-oak-deep">{errors.name}</span>
-          ) : null}
-        </label>
-        <label className="block text-sm font-medium text-forest">
-          Email
-          <input className={fieldClass} type="email" name="email" required />
-          {errors.email ? (
-            <span className="mt-1 block text-sm text-oak-deep">{errors.email}</span>
-          ) : null}
-        </label>
-      </div>
-
-      <label className="block text-sm font-medium text-forest">
-        Phone <span className="font-normal text-muted">(optional)</span>
-        <input className={fieldClass} type="tel" name="phone" />
-        {errors.phone ? (
-          <span className="mt-1 block text-sm text-oak-deep">{errors.phone}</span>
-        ) : null}
-      </label>
-
-      <label className="block text-sm font-medium text-forest">
-        Notes
-        <textarea
-          className={`${fieldClass} min-h-24`}
-          name="notes"
-          placeholder="Guest count, venue notes, or a custom mix of games"
+          options={events}
+          value={eventType}
+          onChange={setEventType}
+          error={errors.eventType}
         />
-      </label>
-
-      <div className="flex flex-col gap-3 rounded-2xl bg-linen-deep px-4 py-3 text-sm text-forest sm:flex-row sm:items-center sm:justify-between">
-        <p>
-          Weekend estimate:{" "}
-          <strong>
-            {estimate === null ? "Custom quote" : formatUsd(estimate)}
-          </strong>
-          {" · "}
-          {formatUsd(pricing.damageDeposit)} refundable damage deposit
+        <ChoiceField
+          label="Package"
+          name="packageId"
+          options={packages}
+          value={packageId}
+          onChange={onPackageChange}
+          error={errors.packageId}
+        />
+        {packageId === "single" ? (
+          <>
+            <input type="hidden" name="fulfillment" value="pickup" />
+            <ChoiceField label="Game" value={gameName} options={gameOptions} onChange={setGameName} />
+          </>
+        ) : (
+          <fieldset>
+            <legend>Pickup or delivery</legend>
+            <div className={styles.methods}>
+              {(["pickup", "delivery"] as const).map((method) => (
+                <label key={method}>
+                  <input
+                    className="sr-only"
+                    type="radio"
+                    name="fulfillment"
+                    value={method}
+                    checked={fulfillment === method}
+                    disabled={method === "delivery" && !deliveryEnabled}
+                    onChange={() => setFulfillment(method)}
+                  />
+                  {method === "pickup" ? "Pickup" : "Delivery"}
+                </label>
+              ))}
+            </div>
+            {errorFor("fulfillment")}
+          </fieldset>
+        )}
+        <p className={styles.methodInfo}>
+          {(packageId === "bundle" || packageId === "full") && (
+            <strong>{pricing.packages[packageId].tagline}. </strong>
+          )}
+          {!deliveryEnabled
+            ? "Single games are available for curbside pickup in Santa Rosa only."
+            : fulfillment === "delivery"
+              ? `Delivery and collection within ${pricing.deliveryRadiusMiles} miles of ${pricing.deliveryOrigin}.`
+              : "We’ll share the Santa Rosa pickup spot when you book."}
         </p>
-        <p className="text-muted">{pricing.pickupSummary}</p>
+        <h2>Contact details</h2>
+        <label>
+          Name
+          <input type="text" name="name" autoComplete="name" required {...fieldStatus("name")} />
+          {errorFor("name")}
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" autoComplete="email" required {...fieldStatus("email")} />
+          {errorFor("email")}
+        </label>
+        <label>
+          Phone <span>(optional)</span>
+          <input type="tel" name="phone" autoComplete="tel" {...fieldStatus("phone")} />
+          {errorFor("phone")}
+        </label>
+        <label>
+          Notes <span>(optional)</span>
+          <textarea
+            name="notes"
+            rows={1}
+            placeholder="Venue or special requests"
+            {...fieldStatus("notes")}
+          />
+          {errorFor("notes")}
+        </label>
+        {message && <p role="alert" className={styles.error}>{message}</p>}
+        <div className={styles.checkout}>
+          <RentalCost rental={estimate} />
+          <div className={styles.submit}>
+            <button type="submit" disabled={status === "submitting"} className="button">
+              {status === "submitting" ? "Sending…" : "Send quote request"}
+            </button>
+            <p>No charge or hold to inquire.</p>
+          </div>
+        </div>
       </div>
-
-      {message ? (
-        <p className="text-sm text-oak-deep" aria-live="polite">
-          {message}
-        </p>
-      ) : null}
-
-      <button
-        type="submit"
-        disabled={status === "submitting"}
-        className="rounded-full bg-forest px-5 py-3 text-sm font-semibold text-linen transition hover:bg-forest-soft disabled:opacity-60"
-      >
-        {status === "submitting" ? "Sending…" : "Send quote request"}
-      </button>
     </form>
   );
 }

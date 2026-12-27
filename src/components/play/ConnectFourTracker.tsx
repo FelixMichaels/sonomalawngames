@@ -22,13 +22,8 @@ export function ConnectFourTracker() {
   const { state, setState } = usePersistedState(STORAGE_KEY, initialState);
 
   return (
-    <section className="mt-8 rounded-3xl border border-line bg-cream p-4 sm:p-6">
-      <p className="text-sm uppercase tracking-[0.18em] text-oak">
-        Match tracker
-      </p>
-      <h2 className="mt-2 font-serif text-3xl text-forest">
-        Match Score Tracker
-      </h2>
+    <section className="border border-line bg-cream p-4 sm:p-7">
+      <h2 className="font-serif text-2xl text-forest sm:text-3xl">Round wins</h2>
       <p className="mt-2 text-sm leading-6 text-muted">
         Count round wins. Scores stay on this phone if the page reloads.
       </p>
@@ -71,7 +66,7 @@ export function ConnectFourTracker() {
             player2Name: current.player2Name,
           }))
         }
-        className="mt-4 w-full rounded-full bg-oak px-4 py-3 text-sm font-semibold text-cream"
+        className="mt-4 w-full rounded-full bg-[var(--sun)] px-4 py-3 text-sm font-semibold text-forest"
       >
         Reset
       </button>
@@ -92,7 +87,7 @@ function PlayerCard({
 }) {
   return (
     <div className="rounded-2xl border border-line bg-linen p-3">
-      <label className="block text-xs uppercase tracking-[0.14em] text-oak">
+      <label className="block text-xs uppercase tracking-[0.1em] text-forest">
         Name
         <input
           className="mt-1 w-full rounded-xl border border-line bg-cream px-2 py-2 text-center text-sm font-medium text-forest outline-none ring-oak focus:ring-2"
@@ -101,7 +96,7 @@ function PlayerCard({
           onChange={(event) => onNameChange(event.target.value)}
         />
       </label>
-      <p className="mt-3 text-center font-serif text-5xl text-forest">{wins}</p>
+      <p aria-live="polite" className="mt-3 text-center font-serif text-5xl text-forest">{wins}</p>
       <p className="text-center text-xs text-muted">round wins</p>
       <button
         type="button"

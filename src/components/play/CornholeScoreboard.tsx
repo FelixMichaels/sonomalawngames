@@ -129,20 +129,20 @@ export function CornholeScoreboard() {
   }
 
   return (
-    <section className="mt-8 rounded-3xl border border-line bg-cream p-4 sm:p-6">
-      <p className="text-sm uppercase tracking-[0.18em] text-oak">Scoreboard</p>
-      <h2 className="mt-2 font-serif text-3xl text-forest">Cornhole Scoreboard</h2>
+    <section className="border border-line bg-cream p-4 sm:p-7">
+      <h2 className="font-serif text-2xl text-forest sm:text-3xl">Cornhole scoreboard</h2>
       <p className="mt-2 text-sm leading-6 text-muted">
         Scores stay on this phone if the page reloads mid-game.
       </p>
 
       <fieldset className="mt-5">
         <legend className="text-sm font-medium text-forest">
-          House / Casual Rules
+          Scoring mode
         </legend>
         <div className="mt-2 grid grid-cols-2 gap-2">
           <button
             type="button"
+            aria-pressed={state.houseMode === "standard"}
             onClick={() =>
               setState((current) => ({ ...current, houseMode: "standard" }))
             }
@@ -156,6 +156,7 @@ export function CornholeScoreboard() {
           </button>
           <button
             type="button"
+            aria-pressed={state.houseMode === "exact"}
             onClick={() =>
               setState((current) => ({ ...current, houseMode: "exact" }))
             }
@@ -170,18 +171,18 @@ export function CornholeScoreboard() {
         </div>
         <p className="mt-2 text-sm leading-6 text-muted">
           {state.houseMode === "exact"
-            ? "House rules: land on exactly 21. Going over busts that team back to 15."
-            : "Standard play: first team to 21 or more wins. No exact-score requirement."}
+            ? "Go over 21 and your team drops back to 15."
+            : "First team to 21 or more wins."}
         </p>
       </fieldset>
 
       {winner ? (
         <div
-          className="mt-5 rounded-2xl bg-oak px-4 py-4 text-center text-cream"
+          className="mt-5 rounded-2xl bg-[var(--sun)] px-4 py-4 text-center text-forest"
           role="status"
         >
           <p className="font-serif text-2xl">{winner} wins</p>
-          <p className="mt-1 text-sm text-cream/90">
+          <p className="mt-1 text-sm text-forest">
             {state.houseMode === "exact"
               ? "Exact 21. Reset for another match."
               : "First to 21. Reset for another match."}
@@ -257,12 +258,12 @@ export function CornholeScoreboard() {
           disabled={state.history.length === 0}
           className="rounded-full border border-forest px-4 py-3 text-sm font-semibold text-forest disabled:opacity-40"
         >
-          Undo last action
+          Undo
         </button>
         <button
           type="button"
           onClick={resetGame}
-          className="rounded-full bg-oak px-4 py-3 text-sm font-semibold text-cream"
+          className="rounded-full bg-[var(--sun)] px-4 py-3 text-sm font-semibold text-forest"
         >
           Reset game
         </button>
@@ -286,7 +287,7 @@ function TeamPanel({
 }) {
   return (
     <div className="rounded-2xl border border-line bg-linen p-3">
-      <label className="block text-xs uppercase tracking-[0.14em] text-oak">
+      <label className="block text-xs uppercase tracking-[0.1em] text-forest">
         Team name
         <input
           className="mt-1 w-full rounded-xl border border-line bg-cream px-2 py-2 text-center text-sm font-medium text-forest outline-none ring-oak focus:ring-2"
@@ -295,7 +296,7 @@ function TeamPanel({
           onChange={(event) => onNameChange(event.target.value)}
         />
       </label>
-      <p className="mt-3 text-center font-serif text-5xl text-forest">{score}</p>
+      <p aria-live="polite" className="mt-3 text-center font-serif text-5xl text-forest">{score}</p>
       <p className="text-center text-xs text-muted">to 21</p>
       <div className="mt-3 grid gap-2">
         <button

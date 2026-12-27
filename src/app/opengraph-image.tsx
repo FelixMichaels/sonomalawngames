@@ -1,35 +1,44 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { site } from "@/config/site";
 
 export const alt = "Sonoma Lawn Games — handcrafted wooden lawn game rentals";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+export default async function OpenGraphImage() {
+  const [typeface, hills] = await Promise.all([
+    readFile(join(process.cwd(), "src/app/fonts/young-serif.ttf")),
+    readFile(join(process.cwd(), "public/images/sonoma.jpg")),
+  ]);
+
   return new ImageResponse(
     (
       <div
         style={{
-          width: "100%",
-          height: "100%",
+          ...size,
           display: "flex",
           flexDirection: "column",
-          justifyContent: "center",
-          background: "#FAF7F2",
-          color: "#233329",
-          padding: "72px",
+          alignItems: "center",
+          backgroundColor: "#fff",
+          color: "#173f30",
+          fontFamily: "Young Serif",
         }}
       >
-        <div style={{ fontSize: 28, letterSpacing: 6, color: "#B87333" }}>
-          SANTA ROSA · SONOMA COUNTY
+        <img
+          src={`data:image/jpeg;base64,${hills.toString("base64")}`}
+          alt=""
+          width={1200}
+          height={400}
+          style={{ position: "absolute", bottom: 0 }}
+        />
+        <div style={{ fontSize: 94, letterSpacing: -2, marginTop: 46 }}>
+          {site.name}
         </div>
-        <div style={{ fontSize: 84, marginTop: 18, lineHeight: 1.05 }}>
-          Sonoma Lawn Games
-        </div>
-        <div style={{ fontSize: 32, marginTop: 24, color: "#5C675F" }}>
-          Handcrafted wooden lawn games for wine-country weekends
-        </div>
+        <div style={{ fontSize: 34, marginTop: 4 }}>Weekend rentals in Sonoma County</div>
       </div>
     ),
-    size,
+    { ...size, fonts: [{ name: "Young Serif", data: typeface, weight: 400, style: "normal" }] },
   );
 }

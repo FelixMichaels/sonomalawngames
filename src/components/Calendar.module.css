@@ -1,0 +1,128 @@
+.wrap { margin-top: 28px; scroll-margin-top: 16px; }
+@media (min-width: 961px) and (min-height: 620px) {
+  .wrap { position: sticky; top: calc(var(--header) + 16px); }
+}
+.calendar {
+  padding: clamp(20px, 2.25vw, 36px);
+  border-radius: 22px;
+  background: var(--forest);
+  color: var(--cream);
+}
+.month, .selection { display: flex; align-items: center; gap: 10px; }
+.month h2 { flex: 1; font-size: clamp(1.375rem, 2.05vw, 1.875rem); line-height: 1.2; }
+.month h2 button { display: flex; align-items: center; gap: 6px; min-height: 44px; text-align: left; }
+.month h2 button:hover { color: var(--sun); }
+.month h2 button[aria-expanded=true] svg { transform: rotate(180deg); }
+.month > button, .day {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 44px;
+  aspect-ratio: 1;
+  transition: color .18s, background-color .18s, border-color .18s;
+}
+.month > button { border: 1px solid #ffffff6b; }
+.month > button:enabled:hover, .day:enabled:hover, .months button:enabled:hover { background-color: #ffffff26; }
+.month button:disabled { opacity: .38; }
+.calendar button:focus-visible { outline: 2px solid var(--cream); outline-offset: 1px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  justify-items: center;
+  row-gap: 4px;
+  margin: 24px -8px 20px;
+  font-variant-numeric: tabular-nums;
+}
+.grid[hidden] { display: none; }
+.months {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 24px 0 20px;
+  gap: 8px;
+  min-height: 276px;
+}
+.months button { border-radius: 12px; font-weight: 600; }
+.months button:disabled { opacity: .4; }
+.months button[aria-pressed=true] { background: var(--linen); color: var(--forest); }
+.months button[aria-pressed=true]:hover:enabled { background: var(--sun); }
+.grid span {
+  color: #cadacb;
+  font-size: .85rem;
+  font-weight: 600;
+  padding-bottom: 8px;
+}
+.day {
+  width: min(100%, 46px);
+  font-weight: 550;
+  font-size: 1.0625rem;
+  border: 1px solid transparent;
+}
+.day:disabled { color: #8aa395; }
+.day[aria-current=date] { color: var(--sun); border-color: var(--sun); }
+.day[aria-pressed=true], .day[aria-pressed=true]:hover {
+  background: var(--sun);
+  color: var(--forest);
+  font-weight: 800;
+}
+.selection {
+  border-top: 1px solid #ffffff45;
+  padding-top: 18px;
+  font-size: 1.0625rem;
+  font-weight: 550;
+}
+.selection svg { color: var(--sun); }
+.error { color: var(--oak-deep); margin-top: 8px; }
+.summary {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  border-radius: 30px;
+  background: var(--forest);
+  color: var(--cream);
+  font-size: .95rem;
+  font-weight: 650;
+  padding-inline: 4px;
+}
+.summary button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 13px;
+  min-height: 46px;
+  border-radius: 24px;
+}
+.summary button:hover, .summary svg { color: var(--sun); }
+.summary button:focus-visible { outline: 2px solid var(--sun); outline-offset: -3px; }
+.summary::after { content: ""; width: 1px; height: 18px; background: #ffffff59; }
+.summary button:last-child { order: 1; }
+@media (max-width: 1100px) {
+  .summary { font-size: .875rem; }
+  .summary button { gap: 5px; padding-inline: 9px; min-height: 42px; }
+  .summary svg { width: 15px; }
+}
+@media (max-width: 440px) {
+  .summary button { padding-inline: 7px; }
+  .summary svg { display: none; }
+}
+@media (max-width: 365px) {
+  .summary svg { display: block; }
+}
+@media (min-width: 961px) and (max-height: 820px) {
+  .wrap { margin-top: 18px; }
+  .calendar { padding-block: 18px 20px; }
+  .grid, .months { margin-block: 14px; }
+  .day { width: min(100%, 42px); }
+  .selection { padding-top: 14px; }
+}
+@media (max-width: 520px) {
+  .wrap { margin-top: 20px; }
+  .calendar { padding: 18px; border-radius: 16px; }
+  .month { gap: 8px; }
+  .month h2 { font-size: clamp(1rem, 5.5vw, 1.375rem); }
+  .month > button { width: 38px; }
+  .months { min-height: 228px; margin: 18px 0 14px; }
+  .grid { margin: 18px -10px 14px; row-gap: 2px; }
+  .grid span { font-size: .8rem; padding-bottom: 4px; }
+  .day { width: min(100%, 42px); font-size: 1rem; }
+  .selection { font-size: .975rem; padding-top: 16px; }
+}

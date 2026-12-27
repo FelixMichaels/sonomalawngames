@@ -16,6 +16,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/games",
     "/packages",
     "/faq",
+    "/play",
+    "/play/cornhole",
+    "/play/giant-jenga",
+    "/play/giant-connect-four",
     ...towns.map((town) => `/${town.slug}`),
   ];
 

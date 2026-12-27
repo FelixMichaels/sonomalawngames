@@ -4,7 +4,7 @@ import { GameArt } from "@/components/GameArt";
 import { QuoteLink } from "@/components/QuoteLink";
 import { DepositLink } from "@/components/RentalCost";
 import { games } from "@/config/games";
-import { cardHold, formatUsd, pricing } from "@/config/pricing";
+import { dueAtBooking, formatUsd, pricing } from "@/config/pricing";
 import styles from "./games.module.css";
 
 export const metadata: Metadata = {
@@ -22,7 +22,7 @@ export default function GamesPage() {
         <h1 className="page-heading">Our games</h1>
         <p className="lead">
           Rent any one game for {formatUsd(singlePrice)} per weekend with Santa Rosa pickup.
-          At booking, we hold {formatUsd(cardHold(singlePrice))} on your card, including a <DepositLink />.
+          At booking confirmation, the total due is {formatUsd(dueAtBooking(singlePrice))}, including a <DepositLink />.
         </p>
         <Link className="text-link mt-3" href="/packages">Compare bundles</Link>
       </header>

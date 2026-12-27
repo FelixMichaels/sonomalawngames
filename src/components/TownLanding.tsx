@@ -70,7 +70,8 @@ export function TownLanding({ town }: { town: Town }) {
             </tbody>
           </table>
           <p className="mt-5 text-muted">
-            When you book, we hold the rental price plus a <DepositLink /> on your card.
+            When you confirm a booking, we collect the rental price plus a <DepositLink />.
+            We refund the deposit in full within 24 hours of Sunday evening return.
             Pickup is in Santa Rosa. We deliver and collect bundles within{" "}
             {pricing.deliveryRadiusMiles} miles of {pricing.deliveryOrigin}.
           </p>

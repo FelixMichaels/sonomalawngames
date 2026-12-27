@@ -8,7 +8,7 @@ import { EventCalendar } from "./EventCalendar";
 import { ChoiceField } from "./ChoiceField";
 import { towns } from "@/config/towns";
 import {
-  cardHold,
+  dueAtBooking,
   deliveryAllowed,
   formatUsd,
   packageIds,
@@ -17,6 +17,7 @@ import {
   type FulfillmentId,
   type PackageId,
 } from "@/config/pricing";
+import { site } from "@/config/site";
 import { eventTypes } from "@/lib/inquiry";
 
 const packages = packageIds.map((id) => ({ value: id, label: pricing.packages[id].name }));
@@ -157,14 +158,14 @@ export function QuoteForm({ games }: { games: { id: string; name: string }[] }) 
       ["Fulfillment", summary.fulfillmentLabel],
       ["Weekend rental", summary.estimatedPrice === null ? "Custom quote" : formatUsd(summary.estimatedPrice)],
       ["Damage deposit", `${formatUsd(summary.damageDeposit)} refundable`],
-      ["Card hold at booking", summary.estimatedPrice === null
+      ["Total due at booking", summary.estimatedPrice === null
         ? "To be confirmed"
-        : formatUsd(cardHold(summary.estimatedPrice, summary.damageDeposit))],
+        : formatUsd(dueAtBooking(summary.estimatedPrice, summary.damageDeposit))],
     ];
     return (
       <div ref={receipt} className={`wrap ${styles.confirmation}`} tabIndex={-1} role="status">
         <h1 className="section-heading">Request received</h1>
-        <p>We’ll reply by email with availability. No charge or hold has been placed.</p>
+        <p>We’ll reply by email with availability. Requesting a quote costs nothing and collects nothing.</p>
         <dl>
           {details.map(([label, value]) => (
             <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
@@ -187,10 +188,10 @@ export function QuoteForm({ games }: { games: { id: string; name: string }[] }) 
     >
       <div className={styles.dates}>
         <h1 className="section-heading">Check availability</h1>
-        <p className="lead">Choose your event date. We’ll confirm availability by email.</p>
+        <p className="lead">Choose a Friday, Saturday, or Sunday. That date reserves the whole weekend, Friday evening through Sunday evening. We’ll confirm availability by email.</p>
         <EventCalendar
           error={errors.eventDate}
-          price={estimate === null ? "Custom" : `${formatUsd(cardHold(estimate))} hold`}
+          price={estimate === null ? "Custom" : `${formatUsd(dueAtBooking(estimate))} due`}
           editPackage={() => {
             const field = formRef.current?.querySelector<HTMLElement>("#packageId");
             field?.focus({ preventScroll: true });
@@ -198,6 +199,10 @@ export function QuoteForm({ games }: { games: { id: string; name: string }[] }) 
           }}
           onSelect={() => setErrors({ ...errors, eventDate: "" })}
         />
+        <p className={styles.weekdayNote}>
+          Need a weekday corporate or winery event? Email{" "}
+          <a href={`mailto:${site.email}`}>{site.email}</a>.
+        </p>
       </div>
       <div className={styles.details}>
         <input type="text" name="company" tabIndex={-1} autoComplete="off" hidden aria-hidden="true" />
@@ -301,7 +306,7 @@ export function QuoteForm({ games }: { games: { id: string; name: string }[] }) 
             <button type="submit" disabled={status === "submitting"} className="button">
               {status === "submitting" ? "Sending…" : "Send quote request"}
             </button>
-            <p>No charge or hold to inquire.</p>
+            <p>Requesting a quote costs nothing.</p>
           </div>
         </div>
       </div>

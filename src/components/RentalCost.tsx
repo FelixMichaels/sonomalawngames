@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { cardHold, formatUsd, pricing } from "@/config/pricing";
+import { dueAtBooking, formatUsd, pricing } from "@/config/pricing";
 
 const deposit = `${formatUsd(pricing.damageDeposit)} refundable deposit`;
 
@@ -13,7 +13,7 @@ export function RentalCost({ rental, linkToPolicy = false }: { rental: number | 
       {rental === null ? (
         <>
           <p className="cost-total"><strong>Custom quote</strong></p>
-          <p>We’ll confirm the card hold, including the {deposit}, by email.</p>
+          <p>We’ll confirm the total due at booking, including the {deposit}, by email.</p>
         </>
       ) : (
         <>
@@ -22,7 +22,7 @@ export function RentalCost({ rental, linkToPolicy = false }: { rental: number | 
             <span>+ {linkToPolicy ? <DepositLink /> : deposit}</span>
           </p>
           <p className="cost-total">
-            <strong>{formatUsd(cardHold(rental))}</strong> held on your card at booking
+            <strong>{formatUsd(dueAtBooking(rental))}</strong> due at booking
           </p>
         </>
       )}

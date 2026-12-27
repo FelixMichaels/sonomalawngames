@@ -11,6 +11,11 @@ export function Footer() {
           <p className="font-serif text-2xl">{site.name}</p>
           <p className="mt-3 max-w-sm text-sm text-linen/80">{site.tagline}</p>
           <p className="mt-4 text-sm text-linen/80">{pricing.pickupSummary}</p>
+          <p className="mt-3 text-sm">
+            <a href={`mailto:${site.email}`} className="hover:text-oak">
+              {site.email}
+            </a>
+          </p>
         </div>
         <div>
           <p className="text-sm uppercase tracking-[0.18em] text-oak">

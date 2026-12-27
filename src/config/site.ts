@@ -9,4 +9,5 @@ export const site = {
   baseCity: "Santa Rosa",
   state: "CA",
   country: "US",
+  email: "sonomalawngames@gmail.com",
 } as const;

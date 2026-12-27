@@ -1,4 +1,5 @@
 import { formatUsd, pricing } from "@/config/pricing";
+import { site } from "@/config/site";
 
 export type FaqItem = {
   question: string;
@@ -30,7 +31,7 @@ export const faqs: FaqItem[] = [
   {
     question: "What happens if it rains?",
     answer:
-      "If rain or unsafe outdoor conditions make play unreasonable, contact us before the rental window and we will reschedule to an open weekend when inventory allows, at no extra rental fee. Games can still be used under a covered patio if the wood and bags stay dry. Standing water and saturated lawns are hard on the sets, so we would rather move the date than send the games out in a storm.",
+      `If rain or unsafe outdoor conditions make play unreasonable, email ${site.email} before the rental window and we will reschedule to an open weekend when inventory allows, at no extra rental fee. Games can still be used under a covered patio if the wood and bags stay dry. Standing water and saturated lawns are hard on the sets, so we would rather move the date than send the games out in a storm.`,
   },
   {
     question: "What is the cancellation policy?",
@@ -51,6 +52,10 @@ export const faqs: FaqItem[] = [
     question: "How far ahead should I request a date?",
     answer:
       "Spring and summer weekends go first, especially for the Full 6-Game Pack. Send the date as soon as you have it. We reply with availability and next steps. Nothing is held until the booking is confirmed.",
+  },
+  {
+    question: "How do I contact Sonoma Lawn Games?",
+    answer: `Email ${site.email}, or send a quote request with your date, town or ZIP, and package. We reply by email with availability. A quote request is an inquiry, not a confirmed booking.`,
   },
 ];
 

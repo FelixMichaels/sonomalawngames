@@ -8,7 +8,7 @@ All weekend rates, the damage deposit, and the delivery radius live in `src/conf
 
 ## Quote requests
 
-`POST /api/inquiry` validates the form and returns a confirmation summary. It works without secrets. To forward inquiries later, set `INQUIRY_WEBHOOK_URL`.
+`POST /api/inquiry` validates the form and returns a confirmation summary. It works without secrets in local development. In production, set Gmail SMTP (`SMTP_USER` and `SMTP_PASS`) or `RESEND_API_KEY` so every quote inquiry emails `INQUIRY_TO_EMAIL` (default `sonomalawngames@gmail.com`) with `replyTo` set to the customer. Copy `.env.example` for the full list. `INQUIRY_WEBHOOK_URL` remains an optional extra forwarder.
 
 Set `NEXT_PUBLIC_SITE_URL` to the production origin when it differs from `https://sonomalawngames.com`.
 

@@ -1,4 +1,6 @@
 import { pricing, quotePrice } from "@/config/pricing";
+import { site } from "@/config/site";
+import { isInquiryEmailConfigured, sendInquiryEmail } from "@/lib/email";
 import { parseInquiry } from "@/lib/inquiry";
 
 const WINDOW_MS = 60 * 60 * 1000;
@@ -77,6 +79,27 @@ export async function POST(request: Request) {
     name: inquiry.name,
     email: inquiry.email,
   };
+  const submittedAt = new Date().toISOString();
+
+  if (isInquiryEmailConfigured()) {
+    try {
+      await sendInquiryEmail({ id, inquiry, summary, submittedAt });
+    } catch (error) {
+      console.error("Inquiry email failed", {
+        id,
+        error: error instanceof Error ? error.message : "unknown",
+      });
+      return Response.json(
+        {
+          ok: false,
+          message: `We could not deliver that request. Please try again or email ${site.email}.`,
+        },
+        { status: 502 },
+      );
+    }
+  } else {
+    await sendInquiryEmail({ id, inquiry, summary, submittedAt });
+  }
 
   const webhook = process.env.INQUIRY_WEBHOOK_URL;
   if (webhook) {
@@ -89,7 +112,7 @@ export async function POST(request: Request) {
     } catch {
       console.error("Inquiry webhook failed", { id });
     }
-  } else {
+  } else if (!isInquiryEmailConfigured()) {
     console.info("Inquiry received", {
       id,
       eventDate: inquiry.eventDate,

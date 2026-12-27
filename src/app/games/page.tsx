@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { GameArt } from "@/components/GameArt";
 import { QuoteButton } from "@/components/QuoteProvider";
 import { games, inventorySummary } from "@/config/games";
@@ -47,6 +48,12 @@ export default function GamesPage() {
                 ))}
               </dl>
               <p className="mt-5 leading-7 text-ink/90">{game.eventFit}</p>
+              <Link
+                href={`/play/${game.id}`}
+                className="mt-4 inline-block text-sm font-semibold text-forest underline decoration-oak/50 underline-offset-4"
+              >
+                How to Play / Rules
+              </Link>
             </div>
           </article>
         ))}

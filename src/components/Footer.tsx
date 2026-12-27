@@ -41,6 +41,11 @@ export function Footer() {
               </Link>
             </li>
             <li>
+              <Link href="/play" className="hover:text-oak">
+                Game Rules
+              </Link>
+            </li>
+            <li>
               <Link href="/faq" className="hover:text-oak">
                 FAQ and rental policy
               </Link>

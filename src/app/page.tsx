@@ -158,7 +158,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2">
+      <section
+        id="inquiry"
+        className="mx-auto grid max-w-6xl scroll-mt-24 gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2"
+      >
         <div>
           <p className="text-sm uppercase tracking-[0.18em] text-oak">Quote request</p>
           <h2 className="mt-2 font-serif text-4xl text-forest">

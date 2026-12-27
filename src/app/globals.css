@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+:root {
+  --linen: #faf7f2;
+  --linen-deep: #f1eadf;
+  --forest: #233329;
+  --forest-soft: #31463a;
+  --oak: #b87333;
+  --oak-deep: #8f5724;
+  --ink: #1c241e;
+  --muted: #5c675f;
+  --line: #e4d9c8;
+  --cream: #fffcf7;
+}
+
+@theme inline {
+  --color-linen: var(--linen);
+  --color-linen-deep: var(--linen-deep);
+  --color-forest: var(--forest);
+  --color-forest-soft: var(--forest-soft);
+  --color-oak: var(--oak);
+  --color-oak-deep: var(--oak-deep);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-cream: var(--cream);
+  --font-sans: var(--font-source-sans);
+  --font-serif: var(--font-fraunces);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--linen);
+  color: var(--ink);
+  font-family: var(--font-source-sans), "Source Sans 3", sans-serif;
+}
+
+h1,
+h2,
+h3,
+.font-serif {
+  font-family: var(--font-fraunces), Fraunces, serif;
+}
+
+::selection {
+  background: #e7c7a4;
+  color: var(--forest);
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 80;
+  background: var(--forest);
+  color: var(--linen);
+  padding: 0.5rem 0.85rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}

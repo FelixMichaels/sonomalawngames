@@ -55,7 +55,7 @@ export default function PackagesPage() {
               Full rental policy
             </Link>
           </div>
-          <Questions items={rentalPolicies} />
+          <Questions items={rentalPolicies} openFirst />
         </section>
       </div>
     </main>

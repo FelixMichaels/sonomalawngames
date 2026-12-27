@@ -6,6 +6,7 @@
 .dates > p { margin-top: 14px; font-size: 1.125rem; }
 .details {
   grid-column: 7 / -1;
+  container-type: inline-size;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
@@ -157,10 +158,12 @@
   .form { column-gap: 4vw; }
   .dates { grid-column: 1 / 7; }
   .details { gap: 16px 12px; }
+}
+@container (min-width: 530px) and (max-width: 560px) {
   .checkout button { font-size: 1rem; padding-inline: 18px; }
 }
-@media (min-width: 961px) and (max-width: 1170px), (min-width: 561px) and (max-width: 630px) {
-  .checkout { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@container (width < 530px) {
+  .checkout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 }
 @media (max-width: 960px) {
   .form { max-width: 610px; padding-top: 36px; row-gap: 36px; }
@@ -169,7 +172,6 @@
 @media (max-width: 560px) {
   .details { grid-template-columns: 1fr; }
   .dates > p { font-size: 1.0625rem; margin-top: 10px; }
-  .checkout { display: grid; gap: 20px; grid-template-columns: 1fr; }
   .methods label { min-height: 42px; }
   .form { padding-top: 32px; }
   .details textarea { min-height: 82px !important; }

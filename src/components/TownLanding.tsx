@@ -4,6 +4,7 @@ import { CalendarIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { Questions } from "@/components/Questions";
 import { QuoteLink } from "@/components/QuoteLink";
+import { DepositLink } from "@/components/RentalCost";
 import { formatUsd, listedPackages, pricing } from "@/config/pricing";
 import type { Town } from "@/config/towns";
 import { townCopy } from "@/data/town-copy";
@@ -69,8 +70,7 @@ export function TownLanding({ town }: { town: Town }) {
             </tbody>
           </table>
           <p className="mt-5 text-muted">
-            When you book, we hold the rental price plus a {formatUsd(pricing.damageDeposit)} refundable
-            damage deposit on your card.
+            When you book, we hold the rental price plus a <DepositLink /> on your card.
             Pickup is in Santa Rosa. We deliver and collect bundles within{" "}
             {pricing.deliveryRadiusMiles} miles of {pricing.deliveryOrigin}.
           </p>

@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { GameArt } from "@/components/GameArt";
 import { QuoteLink } from "@/components/QuoteLink";
+import { DepositLink } from "@/components/RentalCost";
 import { games } from "@/config/games";
-import { formatUsd, pricing } from "@/config/pricing";
+import { cardHold, formatUsd, pricing } from "@/config/pricing";
 import styles from "./games.module.css";
 
 export const metadata: Metadata = {
@@ -14,15 +15,16 @@ export const metadata: Metadata = {
 };
 
 export default function GamesPage() {
+  const singlePrice = pricing.packages.single.pickup;
   return (
     <main className="wrap">
       <header className="page-intro">
         <h1 className="page-heading">Our games</h1>
         <p className="lead">
-          Choose a handcrafted wooden game for{" "}
-          {formatUsd(pricing.packages.single.pickup)} with Santa Rosa pickup or{" "}
-          <Link className="underline underline-offset-4" href="/packages">compare bundles</Link> for the weekend.
+          Rent any one game for {formatUsd(singlePrice)} per weekend with Santa Rosa pickup.
+          At booking, we hold {formatUsd(cardHold(singlePrice))} on your card, including a <DepositLink />.
         </p>
+        <Link className="text-link mt-3" href="/packages">Compare bundles</Link>
       </header>
       {games.map((game) => (
         <article className={`columns ${styles.game}`} key={game.id} id={game.id}>

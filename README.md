@@ -2,6 +2,13 @@
 
 Weekend rentals of handcrafted wooden lawn games based in Santa Rosa, serving Sonoma County.
 
+## QR signs and neighborhood post
+
+[Download the offline preview](https://github.com/FelixMichaels/sonomalawngames/raw/refs/heads/main/output/Sonoma-Lawn-Games-preview.zip), unzip it and open `index.html` to compare sign sizes and review the neighborhood post.
+
+- [Print-ready PDFs](output/pdf) and [individual tags](output/qr-cards) match the website. See the [printing and lamination guide](design/print/README.md) for page numbers and sizes.
+- The [neighborhood draft and graphic](output/neighborhood) are for same-day park handoffs. Keep this offer off the rental website.
+
 ## Edit prices
 
 All weekend rates, the damage deposit, and the delivery radius live in `src/config/pricing.ts`. Change the numbers there; pages, the estimator, the quote form, and schema read from that file.

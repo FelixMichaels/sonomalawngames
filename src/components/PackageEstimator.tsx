@@ -92,7 +92,7 @@ export function PackageEstimator({ standalone = false }: { standalone?: boolean 
             </tbody>
           </table>
           <div className={styles.estimate}>
-            <RentalCost rental={price} />
+            <RentalCost rental={price} linkToPolicy />
             <QuoteLink className="button sun" defaults={{ packageId, fulfillment }}>
               <CalendarIcon /> Check availability
             </QuoteLink>

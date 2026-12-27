@@ -2,17 +2,27 @@ import { cardHold, formatUsd, pricing } from "@/config/pricing";
 import { site } from "@/config/site";
 
 export type FaqItem = {
+  id?: string;
   question: string;
   answer: string;
 };
 
 const { single, bundle, full } = pricing.packages;
+const deposit = formatUsd(pricing.damageDeposit);
 
-export const rentalPolicies: FaqItem[] = [
+const depositQuestions: FaqItem[] = [
   {
-    question: "How much will you hold on my card?",
-    answer: `When you confirm a booking, we hold the weekend rental price plus a ${formatUsd(pricing.damageDeposit)} refundable damage deposit on your card. For example, a ${formatUsd(single.pickup)} Single Game rental means a ${formatUsd(cardHold(single.pickup))} hold. We release the deposit when you return the games complete and in rentable condition. Normal wear is fine. Missing pieces or damage may reduce the refund. Requesting a quote places no hold.`,
+    id: "deposit",
+    question: `When do I get my ${deposit} deposit back?`,
+    answer: `We release the full ${deposit} damage deposit when you return the games with all their pieces in rentable condition. Normal wear is fine. Damage or missing pieces may reduce the amount you get back.`,
   },
+  {
+    question: "When do you place a hold on my card?",
+    answer: `Only when you confirm a booking. Checking availability and requesting a quote are free and place no hold. For a ${formatUsd(single.pickup)} Single Game rental, we hold ${formatUsd(cardHold(single.pickup))} on your card at booking. That includes the ${deposit} refundable deposit.`,
+  },
+];
+
+const pickupAndPolicies: FaqItem[] = [
   {
     question: "Where do you deliver?",
     answer: `We deliver and collect the 3-Game Bundle and the Full 6-Game Pack within ${pricing.deliveryRadiusMiles} miles of ${pricing.deliveryOrigin}. That covers Santa Rosa, Sebastopol, Windsor, Rohnert Park and much of Petaluma and Healdsburg. Some Sonoma Valley venues are farther out. Send your town or ZIP and we’ll check. Single games are pickup only.`,
@@ -27,20 +37,23 @@ export const rentalPolicies: FaqItem[] = [
   },
   {
     question: "What is the cancellation policy?",
-    answer: "A quote request doesn’t reserve a date. For confirmed bookings, cancel at least 14 days before the event for a full rental refund, or 7 to 13 days before for a 50% refund. The rental fee is nonrefundable with fewer than 7 days’ notice. There’s no damage deposit charge if you never received the games. Weather rescheduling follows the rain policy.",
+    answer: `A quote request doesn’t reserve a date. For confirmed bookings, cancel at least 14 days before the event for a full rental refund, or 7 to 13 days before for a 50% refund. The rental fee is nonrefundable with fewer than 7 days’ notice. If you never received the games, we release the full ${deposit} damage deposit. Weather rescheduling follows the rain policy.`,
   },
 ];
 
+export const rentalPolicies = [...depositQuestions, ...pickupAndPolicies];
+
 export const faqs: FaqItem[] = [
+  ...depositQuestions,
   {
     question: "What games do you rent?",
     answer: "We rent handcrafted wooden cornhole boards with bags, Giant Jenga with a crate and Giant Connect Four with discs.",
   },
   {
     question: "How much does a weekend rental cost?",
-    answer: `A Single Game costs ${formatUsd(single.pickup)} with Santa Rosa curbside pickup only. The 3-Game Bundle includes one of each game for ${formatUsd(bundle.pickup)} pickup or ${formatUsd(bundle.delivery)} delivered. The Full 6-Game Pack includes two of each game for ${formatUsd(full.pickup)} pickup or ${formatUsd(full.delivery)} delivered. Delivery includes collection within ${pricing.deliveryRadiusMiles} miles of ${pricing.deliveryOrigin}.`,
+    answer: `A Single Game costs ${formatUsd(single.pickup)} with Santa Rosa curbside pickup only. The 3-Game Bundle includes one of each game for ${formatUsd(bundle.pickup)} pickup or ${formatUsd(bundle.delivery)} delivered. The Full 6-Game Pack includes two of each game for ${formatUsd(full.pickup)} pickup or ${formatUsd(full.delivery)} delivered. Delivery includes collection within ${pricing.deliveryRadiusMiles} miles of ${pricing.deliveryOrigin}. Your card hold includes the rental price plus one ${deposit} refundable deposit for the entire booking.`,
   },
-  ...rentalPolicies,
+  ...pickupAndPolicies,
   {
     question: "What do I need to provide?",
     answer: "We supply all the game pieces, including boards, bags, blocks, crates, frames and discs. You’ll need a level space and someone to look after the sets. We don’t rent tables or tents.",

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sonoma Lawn Games · Print preview</title>
+<link rel="icon" href="assets/brand.svg">
+<style>
+@font-face{font-family:Young;src:url(assets/young-serif.woff2)}
+@font-face{font-family:Hanken;src:url(assets/hanken-grotesk.woff2);font-weight:100 900}
+:root{--forest:#173f30;--sage:#e2e9dc;--paper:#faf9f1;--sun:#ffcc58;--sub:#4d6557;--line:#ced7c8}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--forest);background:var(--paper);font:16px/1.45 Hanken,Arial,sans-serif}
+button,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button{background:none;border:none}
+a{font-weight:650;text-underline-offset:4px}
+:focus-visible{outline:3px solid #ab6215;outline-offset:3px}
+header{border-bottom:1px solid var(--line)}
+header .wrap,nav,.brand,.actions,.tools,.tabs{display:flex;align-items:center}
+.wrap{margin:auto;width:min(1320px,90%)}
+header .wrap{justify-content:space-between;gap:16px;min-height:84px}
+.brand{gap:9px;text-decoration:none;font:28px/1 Young,serif}
+.brand img{width:54px}
+.brand small{display:block;font:800 9px Hanken;letter-spacing:.3em;text-transform:uppercase;margin:4px 0 0 3px}
+.header-label{color:var(--sub);display:flex;align-items:center;gap:7px;font-size:14px;font-weight:550}
+nav{gap:32px}
+nav a{text-decoration:none;padding:12px 0;border-bottom:2px solid transparent}
+nav a[aria-current],nav a:hover{border-bottom-color:var(--forest)}
+section{display:grid;grid-template-columns: minmax(0, .86fr) minmax(0,1.14fr);gap:clamp(36px,6vw,100px);align-items:start;padding:clamp(30px,5vh,64px) 0}
+h1{margin:0 0 12px;font:400 clamp(35px,3.6vw,57px)/1.12 Young,serif;letter-spacing:-.025em}
+p{margin:0 0 1em;color:var(--sub);text-wrap:pretty}
+.intro{font-size:18px;max-width:43ch}
+fieldset{border:0;margin:24px 0 0;padding:0;min-width:0}
+legend{font-size:17px;font-weight:720;margin-bottom:10px;padding:0}
+.picker{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.picker button,.tabs button{padding:11px;border-radius:12px;border:1px solid #b8c7b7;background:#fffef8;min-height:46px;font-weight:600}
+.picker button:hover,.tabs button:hover{border-color:var(--forest)}
+.picker button[aria-pressed=true],.tabs button[aria-pressed=true]{background:var(--forest);color:var(--paper);border-color:var(--forest)}
+.description{margin:18px 0 0;min-height:47px}
+.actions{gap:16px;flex-wrap:wrap;margin-top:20px}
+.primary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:var(--sun);color:var(--forest);border-radius:30px;padding:12px 22px;gap:10px;text-decoration:none;font-weight:700}
+.primary:hover{background:#ffd67b}
+.notes{border-top:1px solid var(--line);margin-top:26px;padding-top:18px;font-size:15px}
+.notes b{color:var(--forest)}
+.stage{background:var(--sage);border-radius:20px;overflow:hidden;position:sticky;top:20px}
+.tools{padding:18px 22px;gap:12px;justify-content:space-between;color:var(--sub);font-size:.95rem;font-weight:650}
+.tabs{gap:4px;background:var(--paper);padding:4px;border-radius:30px}
+.tabs button{background:none;border-radius:25px;border-color:transparent;padding:5px 14px;min-height:34px;font-size:14px}
+.art{height:clamp(436px,68vh,820px);display:grid;place-items:center;padding:4px 26px 6px}
+.art img{display:block;width:auto;max-width:100%;max-height:clamp(420px,66vh,796px);box-shadow:0 14px 30px #152d2026,0 2px 5px #163d3010}
+.caption{text-align:center;margin:16px 12px 18px;font-size:15px}
+#copy{white-space:pre-line;line-height:1.52;font-size:17px;color:var(--forest);margin:22px 0;padding-top:20px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#neighborhood .art{height:auto;padding:32px}
+#neighborhood img{max-height:78vh}
+@media(max-width:1000px){.header-label{display:none}section{gap:30px;grid-template-columns:1fr 1fr}.wrap{width:93%}.tools{padding:14px;flex-wrap:wrap}.picker button{font-size:15px}.art{height:auto;padding:14px 18px 10px}}
+@media(max-width:780px){
+header .wrap{flex-direction:column;gap:6px;padding-top:15px}.brand{font-size:23px}.brand img{width:46px}
+.wrap{width:90%}nav{gap:25px;font-size:15px}
+section{display:flex;flex-direction:column;gap:18px;padding-top:24px}
+.panel{display:contents}
+.intro{margin:0;font-size:16px}
+h1{font-size:33px}
+fieldset{margin:0;width:100%}
+legend{font-size:16px;margin-bottom:6px}
+.picker button{padding:9px 4px;font-size:14px;min-height:43px}
+.stage{order:2;width:100%;position:static}
+.description,.actions,.notes,#copy{order:3;margin:0;min-height:0}
+.tabs button{padding-inline:10px}.tools{font-size:14px}
+.art{padding:6px 16px 14px}.caption{margin-top:4px}
+#neighborhood .art{padding:16px}
+#copy{font-size:16px;order:3}#neighborhood .actions{order:4}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="#signs"><img src="assets/brand.svg" alt=""><div>Sonoma<small>Lawn Games</small></div></a>
+<nav aria-label="Previews"><a href="#signs">QR signs</a><a href="#neighborhood">Neighborhood post</a></nav>
+<span class="header-label">Offline preview</span>
+</div></header>
+<main class="wrap">
+<section id="signs">
+<div class="panel">
+<div><h1>QR signs</h1><p class="intro">Choose the game and size to see the finished sign or the whole print sheet.</p></div>
+<fieldset><legend>Game</legend><div class="picker" id="games"><button>Cornhole</button><button>Giant Jenga</button><button>Giant Connect Four</button><button>All games</button></div></fieldset>
+<fieldset><legend>Finished size</legend><div class="picker" id="sizes"><button>3 × 4 in</button><button>4 × 6 in</button><button>Half sheet</button><button>Full sheet</button></div></fieldset>
+<p class="description" id="description"></p>
+<div class="actions"><a class="primary" id="print" download>Download print PDF</a><a id="png" download>Save individual PNG</a></div>
+<p class="notes"><b>Print on US Letter at 100%.</b> Cut along the guides before laminating. Leave a clear sealed edge around each sign. Use a matte finish to reduce glare and test the code with your phone before attaching it.</p>
+</div>
+<div class="stage">
+<div class="tools"><span id="dimensions"></span><div class="tabs" id="views"><button>Sign</button><button>Print sheet</button></div></div>
+<div class="art"><img id="sign" alt=""></div>
+<p class="caption" id="caption" aria-live="polite"></p>
+</div>
+</section>
+<section id="neighborhood" hidden>
+<div class="panel">
+<div><h1>Neighborhood post</h1><p class="intro">Nextdoor draft for same-day park handoffs. These prices are separate from weekend rentals.</p></div>
+<p id="copy">{{DRAFT}}</p>
+<div class="actions"><button id="copy-btn" class="primary">Copy post</button><a href="Park-party.png" download>Save graphic</a><a href="Nextdoor-draft.txt" download>Save text</a></div>
+</div>
+<div class="stage"><div class="art"><img src="Park-party.png" alt="Party at the park? Any one game for $40, or all three for $99. A $100 refundable damage deposit is included in the $140 or $199 card hold at booking."></div></div>
+</section>
+</main>
+<script>
+const by=id=>document.getElementById(id)
+const labels=['Cornhole','Giant Jenga','Giant Connect Four','All games']
+const slugs=['cornhole','giant-jenga','giant-connect-four','station']
+const sheets=['Compact-tags','Compact-tags','Equipment-half-sheets','Full-page-signs']
+const sizes=['3 × 4 in','4 × 6 in','5½ × 8½ in','8½ × 11 in']
+const notes=['Small tags for a narrow frame. Print page 4 for two copies of each game.','A good fit for a hanging tag or a game case. Two matching signs fit on one sheet.','For a larger crate or a freestanding sign holder. Cut the sheet down the middle for two matching signs.','One sign per sheet. Use the all-games sign at a welcome table or print one sign for each game.']
+let game=0,size=1,sheet=0
+function show(){
+ let post=location.hash==='#neighborhood'
+ by('signs').hidden=post
+ by('neighborhood').hidden=!post
+ document.querySelectorAll('nav a').forEach((a,i)=>{if(+post===i)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
+ window.scrollTo(0,0)
+}
+function draw(){
+ const page=size===0?4:(size===3?(game===3?1:game+2):game+1)
+ const pdf=sheets[size]+'.pdf'
+ const img='assets/'+sheets[size]+'-'+page+'.png'
+ const single=size===3?img:('assets/'+['3x4','4x6','half'][size]+'-'+(game+1)+'.png')
+ by('sign').src=sheet?img:single
+ by('sign').alt=(size===0&&sheet?'All games':labels[game])+' '+sizes[size]+(sheet?' print sheet':' sign')
+ by('dimensions').textContent=sheet?'US Letter':sizes[size]
+ by('description').textContent=notes[size]+(size?' Print page '+page+' for '+labels[game]+'.':'')
+ by('caption').textContent=(sheet&&size===0?'All three games':labels[game])+' · PDF page '+page+' of '+(size===2?3:4)
+ by('print').href=pdf
+ by('png').href=single
+ by('png').download=slugs[game]+'-'+['3x4','4x6','half-letter','letter'][size]+'.png'
+ for(const [id,n] of [['games',game],['sizes',size],['views',sheet]])[...by(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n))
+}
+for(const id of ['games','sizes','views'])by(id).onclick=e=>{
+ if(e.target.tagName!=='BUTTON')return
+ const i=[...by(id).children].indexOf(e.target)
+ if(id==='games'){game=i;if(game===3)size=3}
+ if(id==='sizes'){size=i;if(game===3&&size!==3)game=0}
+ if(id==='views')sheet=i
+ draw()
+}
+by('copy-btn').onclick=async()=>{
+ const btn=by('copy-btn')
+ try{await navigator.clipboard.writeText(by('copy').textContent);btn.textContent='Copied'}
+ catch{const r=document.createRange();r.selectNodeContents(by('copy'));const s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Text selected'}
+ setTimeout(()=>btn.textContent='Copy post',2500)
+}
+window.onhashchange=show;show();draw()
+</script>
+</body></html>

@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
 import { Questions } from "@/components/Questions";
+import { cardHold, formatUsd, listedPackages, pricing } from "@/config/pricing";
 import { site } from "@/config/site";
 import { faqs } from "@/data/faqs";
 import { faqPageJsonLd } from "@/lib/schema";
+import styles from "./faq.module.css";
+
+const deposit = formatUsd(pricing.damageDeposit);
+const gameCounts = { single: "1 game", bundle: "3 games", full: "6 games" };
 
 export const metadata: Metadata = {
   title: "Rental Policy and FAQ",
-  description:
-    "Yard game rental policy for Santa Rosa: damage deposit, rain rescheduling, 20-mile Sonoma County delivery, curbside pickup, and cancellation.",
+  description: `Compare weekend rental prices and card holds, including the ${deposit} refundable damage deposit. Find pickup, delivery, rain and cancellation policies.`,
   alternates: { canonical: "/faq" },
 };
 
@@ -17,12 +21,43 @@ export default function FaqPage() {
     <main className="wrap sections">
       <JsonLd data={faqPageJsonLd()} />
       <div className="columns split-section">
-        <header>
+        <header className={styles.overview}>
           <h1 className="page-heading">Rental FAQ</h1>
-          <p className="lead">Have a question about your event?</p>
+          <p className="lead">
+            When you book, we hold the rental price plus a{" "}
+            <strong>{deposit} refundable damage deposit</strong> on your card.
+            Requesting a quote places no hold.
+          </p>
+          <table className={styles.holds}>
+            <caption className="sr-only">Weekend prices and total card holds at booking</caption>
+            <thead>
+              <tr>
+                <th scope="col">Package</th>
+                <th scope="col">Rental</th>
+                <th scope="col">Card hold</th>
+              </tr>
+            </thead>
+            <tbody>
+              {listedPackages().map((pack) =>
+                (["pickup", "delivery"] as const).map((method) => {
+                  const price = pack[method];
+                  if (price === null) return null;
+                  return (
+                    <tr key={pack.id + method}>
+                      <th scope="row">
+                        {gameCounts[pack.id]} <span>· {method === "pickup" ? "Pickup" : "Delivered"}</span>
+                      </th>
+                      <td>{formatUsd(price)}</td>
+                      <td>{formatUsd(cardHold(price))}</td>
+                    </tr>
+                  );
+                }),
+              )}
+            </tbody>
+          </table>
           <a href={`mailto:${site.email}`} className="text-link">{site.email}</a>
         </header>
-        <Questions items={faqs} />
+        <Questions items={faqs} openFirst />
       </div>
     </main>
   );

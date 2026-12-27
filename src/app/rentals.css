@@ -15,14 +15,31 @@
 .game-caption :is(h2,h3) { font-size: var(--type-title); line-height: 1.2; }
 .game-caption p { margin-top: 6px; color: var(--muted); }
 
-.rental-cost { font-size: .94rem; line-height: 1.45; text-wrap: pretty; }
-.rental-cost strong {
+.rental-cost {
+  display: grid;
+  gap: 6px;
+  font-size: .94rem;
+  line-height: 1.45;
+}
+.rental-cost p:not(.cost-total) { color: var(--cost-detail, var(--muted)); }
+.rental-cost span { display: inline-block; }
+.cost-total { font-weight: 650; font-size: 1rem; }
+.cost-total strong {
   font: 400 1.85rem/1.2 var(--font-young), Georgia, serif;
   letter-spacing: -.025em;
   margin-right: 2px;
 }
-.rental-cost p:first-child { font-weight: 650; font-size: 1rem; }
-.rental-cost p + p { color: var(--cost-detail, var(--muted)); margin-top: 4px; }
+@media (max-width: 365px) {
+  .rental-cost { font-size: .875rem; }
+  .cost-total { font-size: .9rem; }
+  .cost-total strong { font-size: 1.625rem; }
+}
+@media (max-width: 350px) {
+  .rental-cost span { display: block; }
+}
+.deposit-link { font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+.deposit-link:hover { text-decoration-thickness: 2px; }
+.questions #deposit { scroll-margin-top: var(--space-4); }
 
 .service-area { padding-top: var(--section-pad); }
 .service-intro { grid-column: span 5; }

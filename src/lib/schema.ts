@@ -13,6 +13,7 @@ export function localBusinessJsonLd() {
     "@id": `${url}/#business`,
     name: site.name,
     url: `${url}/`,
+    email: site.email,
     description: site.description,
     image: `${url}/opengraph-image`,
     areaServed: [

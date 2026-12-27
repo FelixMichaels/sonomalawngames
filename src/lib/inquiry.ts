@@ -45,9 +45,16 @@ export type FieldErrors = Partial<Record<keyof InquiryInput, string>>;
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const phonePattern = /^[+]?[\d\s().-]{7,20}$/;
 
-function trim(value: unknown, max: number): string {
+function stripControls(value: string, allowNewlines: boolean): string {
+  if (allowNewlines) {
+    return value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "");
+  }
+  return value.replace(/[\u0000-\u001F\u007F]/g, " ");
+}
+
+function trim(value: unknown, max: number, allowNewlines = false): string {
   if (typeof value !== "string") return "";
-  return value.trim().slice(0, max);
+  return stripControls(value, allowNewlines).trim().slice(0, max);
 }
 
 function isIsoDate(value: string): boolean {
@@ -90,7 +97,7 @@ export function parseInquiry(raw: unknown): {
   const name = trim(body.name, 80);
   const email = trim(body.email, 120).toLowerCase();
   const phone = trim(body.phone, 20);
-  const notes = trim(body.notes, 2000);
+  const notes = trim(body.notes, 2000, true);
 
   const errors: FieldErrors = {};
 

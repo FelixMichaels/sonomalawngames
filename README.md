@@ -13,7 +13,7 @@ Weekend rentals of handcrafted wooden lawn games based in Santa Rosa, serving So
 
 ## Edit prices
 
-Weekend rates, the deposit and the delivery radius live in [pricing.ts](src/config/pricing.ts). For an approved change, update the configuration and check the [rental and hold amounts](DESIGN.md#rental-prices-and-card-holds) across the site, email and structured data.
+Weekend rates, the deposit and the delivery radius live in [pricing.ts](src/config/pricing.ts). For an approved change, update the configuration and check the [rental and deposit amounts](DESIGN.md#rental-prices-and-deposits) across the site, email and structured data.
 
 ## Quote requests
 

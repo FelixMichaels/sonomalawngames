@@ -15,6 +15,7 @@
 .holds tbody th { font-weight: 600; }
 .holds span, .holds td:first-of-type { font-weight: 450; color: var(--muted); }
 .holds td:last-child { font-weight: 700; }
+.dueNote { margin-top: 12px; color: var(--muted); font-size: .94rem; }
 
 @media (min-width: 851px) and (min-height: 810px) {
   .overview { position: sticky; top: calc(var(--header) + var(--space-5)); }

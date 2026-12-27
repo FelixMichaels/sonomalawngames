@@ -1,7 +1,7 @@
 import type { Town } from "@/config/towns";
 import type { GameId } from "@/config/games";
 import type { FaqItem } from "@/data/faqs";
-import { cardHold, formatUsd, pricing } from "@/config/pricing";
+import { dueAtBooking, formatUsd, pricing } from "@/config/pricing";
 
 type TownPageContent = {
   image: GameId | "on-the-lawn";
@@ -21,7 +21,7 @@ export const townCopy: Record<Town["slug"], TownPageContent> = {
     faqs: [
       {
         question: "Can I pick up a single cornhole set?",
-        answer: `Yes. One set includes two regulation boards and eight bags for ${formatUsd(singlePrice)} per weekend, with Santa Rosa curbside pickup only. The ${formatUsd(cardHold(singlePrice))} card hold at booking includes the ${formatUsd(pricing.damageDeposit)} refundable deposit.`,
+        answer: `Yes. One set includes two regulation boards and eight bags for ${formatUsd(singlePrice)} per weekend, with Santa Rosa curbside pickup only. At booking confirmation, the total due is ${formatUsd(dueAtBooking(singlePrice))}, including the ${formatUsd(pricing.damageDeposit)} refundable deposit.`,
       },
       {
         question: "Do you deliver inside Santa Rosa?",

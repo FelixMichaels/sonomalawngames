@@ -103,7 +103,7 @@ export function quotePrice(
   return pack.pickup;
 }
 
-export function cardHold(rental: number, deposit: number = pricing.damageDeposit) {
+export function dueAtBooking(rental: number, deposit: number = pricing.damageDeposit) {
   return rental + deposit;
 }
 

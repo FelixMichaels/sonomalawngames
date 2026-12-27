@@ -51,6 +51,7 @@
   font-weight: 600;
   padding-bottom: 8px;
 }
+.grid span[data-weekday] { color: #8aa395; }
 .day {
   width: min(100%, 46px);
   font-weight: 550;
@@ -58,6 +59,7 @@
   border: 1px solid transparent;
 }
 .day:disabled { color: #8aa395; }
+.day[data-weekend]:enabled { background: #ffffff1f; }
 .day[aria-current=date] { color: var(--sun); border-color: var(--sun); }
 .day[aria-pressed=true], .day[aria-pressed=true]:hover {
   background: var(--sun);
@@ -69,8 +71,16 @@
   padding-top: 18px;
   font-size: 1.0625rem;
   font-weight: 550;
+  align-items: flex-start;
 }
-.selection svg { color: var(--sun); }
+.selection svg { color: var(--sun); margin-top: 3px; }
+.selection span { display: grid; gap: 4px; }
+.selection small {
+  color: #cadacb;
+  font-size: .9rem;
+  font-weight: 450;
+  line-height: 1.4;
+}
 .error { color: var(--oak-deep); margin-top: 8px; }
 .summary {
   display: flex;

@@ -4,6 +4,7 @@ import {
   type FulfillmentId,
   type PackageId,
 } from "@/config/pricing";
+import { isIsoDate, isWeekendRentalDate, sonomaToday } from "@/lib/dates";
 
 export const eventTypes = [
   "Wedding",
@@ -57,20 +58,6 @@ function trim(value: unknown, max: number, allowNewlines = false): string {
   return stripControls(value, allowNewlines).trim().slice(0, max);
 }
 
-function isIsoDate(value: string): boolean {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-  const date = new Date(`${value}T00:00:00`);
-  return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
-}
-
-function todayIso(): string {
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = String(now.getMonth() + 1).padStart(2, "0");
-  const day = String(now.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
-
 export function parseInquiry(raw: unknown): {
   ok: true;
   data: InquiryRecord;
@@ -101,10 +88,14 @@ export function parseInquiry(raw: unknown): {
 
   const errors: FieldErrors = {};
 
-  if (!isIsoDate(eventDate)) {
+  if (!eventDate) {
+    errors.eventDate = "Choose a Friday, Saturday, or Sunday.";
+  } else if (!isIsoDate(eventDate)) {
     errors.eventDate = "Choose a valid event date.";
-  } else if (eventDate < todayIso()) {
-    errors.eventDate = "Choose today or a future date.";
+  } else if (eventDate < sonomaToday()) {
+    errors.eventDate = "Choose today or a future weekend date.";
+  } else if (!isWeekendRentalDate(eventDate)) {
+    errors.eventDate = "Choose a Friday, Saturday, or Sunday. Weekend rentals run Friday through Sunday.";
   }
 
   if (eventTown.length < 2) {

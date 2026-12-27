@@ -6,7 +6,7 @@ import { QuoteForm } from "@/components/QuoteForm";
 
 export const metadata: Metadata = {
   title: "Check availability",
-  description: "Choose an event date and request a weekend rental in Sonoma County. We’ll reply by email with availability.",
+  description: "Choose a Friday, Saturday, or Sunday and request a weekend rental in Sonoma County. We’ll reply by email with availability.",
   alternates: { canonical: "/availability" },
 };
 

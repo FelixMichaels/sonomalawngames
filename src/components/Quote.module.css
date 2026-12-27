@@ -4,6 +4,14 @@
 }
 .dates { grid-column: 1 / 6; align-self: stretch; }
 .dates > p { margin-top: 14px; font-size: 1.125rem; }
+.weekdayNote {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: .94rem;
+  line-height: 1.45;
+}
+.weekdayNote a { text-decoration: underline; text-underline-offset: .18em; }
+.weekdayNote a:hover { color: var(--oak); }
 .details {
   grid-column: 7 / -1;
   container-type: inline-size;

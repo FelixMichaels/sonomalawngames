@@ -16,6 +16,13 @@ export function localBusinessJsonLd() {
     email: site.email,
     description: site.description,
     image: `${url}/opengraph-image`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${url}/logo.png`,
+      contentUrl: `${url}/logo.png`,
+      width: 1000,
+      height: 1000,
+    },
     areaServed: [
       ...serviceAreaTowns.map((name) => ({ "@type": "City", name })),
       { "@type": "AdministrativeArea", name: "Sonoma County" },
@@ -97,9 +104,11 @@ export function serviceJsonLd(options?: {
       itemListElement: games.map((game) => ({
         "@type": "Offer",
         itemOffered: {
-          "@type": "Product",
+          "@type": "Service",
           name: game.name,
           description: game.short,
+          provider: { "@id": `${url}/#business` },
+          serviceType: "Lawn game rental",
         },
       })),
     },
